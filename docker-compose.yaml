@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:15
+    container_name: pg-books-lab
+    restart: always
+    environment:
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: booklabdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  adminer:
+    image: adminer
+    container_name: adminer-lab
+    restart: always
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:
